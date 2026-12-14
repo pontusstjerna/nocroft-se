@@ -2,33 +2,79 @@
   text-align: center;
 }
 
+/* A dark page. The only light on it comes from the logo. */
 .o-hero {
+  position: relative;
   height: 100vh;
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  background: white;
-  animation: fade 5s 0s linear forwards;
+  background: black;
+  overflow: hidden; /* the logo's canvas is wider than a phone screen */
 }
 
-.o-hero__img {
+/* The light the logo throws on the page, drawn by Symmetry.tsx. */
+.m-symmetry__aura {
   position: absolute;
   top: 0;
-  height: 100vh;
-  right: 0;
   left: 0;
-  opacity: 0.5;
-  background-position-x: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A fine grain over that light, so it falls on something and does not show
+   bands. Symmetry.tsx supplies the grain. It is multiplied in, so where
+   there is no light the page stays black. */
+.m-symmetry__grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.m-symmetry {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: min(92vw, 55vh, 580px);
+  aspect-ratio: 11 / 12;
+}
+
+.m-symmetry:focus {
+  outline: none;
+}
+
+.m-symmetry:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+
+/* Half as large again as the logo's place in the layout (OVERSCAN in
+   crystal.ts), so the crystal is not cut off when it turns. */
+.m-symmetry__canvas {
+  position: absolute;
+  top: -25%;
+  left: -25%;
+  width: 150%;
+  height: 150%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .o-hero__title {
   color: white;
   font-size: 3rem;
   padding: 10px 20px;
-  z-index: 1;
+  z-index: 2; /* above the logo's canvas, so the link can be clicked */
 }
 
 .o-hero__title a:hover {
@@ -37,16 +83,6 @@
 
 @media screen and (min-width: 710px) {
   .o-hero__title {
-    z-index: 0;
     font-size: 6rem;
-  }
-}
-
-@keyframes fade {
-  from {
-    background-color: white;
-  }
-  to {
-    background-color: black;
   }
 }
