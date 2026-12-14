@@ -7,7 +7,6 @@ import CtrlButton from './ctrlButton'
 import * as actions from './robotPiActionTypes'
 
 import './style.css'
-import VideoStream from '../../molecules/videoStream'
 import CameraControl from './CameraControl'
 import VideoStreamRTC from '../../molecules/videoStreamRTC.js'
 import styled from 'styled-components'
