@@ -1,0 +1,137 @@
+.o-header {
+  display: flex;
+  width: 100%;
+  z-index: 10; /* above the hero */
+  position: fixed;
+  right: -100%;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  background: #151515;
+  opacity: 0.9;
+  transition: 0.3s all ease;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.o-header__trigger {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  border: none;
+  border-radius: 0;
+  height: 23px;
+  width: 30px;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.o-header__trigger:hover {
+  background: none;
+}
+
+.o-header__trigger:focus {
+  outline: none;
+}
+
+.o-header__trigger:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 6px;
+}
+
+.o-header__trigger span {
+  width: 100%;
+  height: 3px;
+  background: white;
+  display: block;
+}
+
+.o-header__trigger span:before,
+.o-header__trigger span:after {
+  content: '';
+  background: white;
+  width: 100%;
+  transition: 0.3s all ease;
+  height: 3px;
+  position: absolute;
+  display: block;
+}
+
+.o-header__trigger span:before {
+  top: 0;
+}
+
+.o-header__trigger span:after {
+  bottom: 0;
+}
+
+.o-header__open {
+  z-index: 20;
+  left: 0;
+}
+
+.o-header__open span {
+  background: none;
+}
+
+.o-header__open span:before {
+  transform: rotate(45deg);
+  transform-origin: top left;
+}
+
+.o-header__open span:after {
+  transform: rotate(-45deg);
+  transform-origin: bottom left;
+}
+
+.o-header__item {
+  font-size: 1.5em;
+  margin: 20px 10px;
+  position: relative;
+  text-align: center;
+}
+
+.o-header__item:hover {
+  text-decoration: none;
+}
+
+.o-header__item:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: all 0.3s ease-out;
+}
+
+.o-header__item:hover:before {
+  transform: scaleX(1);
+}
+
+@media screen and (min-width: 710px) {
+  .o-header {
+    right: 40px;
+    justify-content: flex-end;
+    flex-direction: row;
+    max-height: 40px;
+    margin-top: 30px;
+    display: block;
+    position: absolute;
+    background: none;
+    left: auto;
+    width: auto;
+  }
+
+  .o-header__item {
+    margin: 0 10px;
+  }
+
+  .o-header__trigger {
+    display: none;
+  }
+}

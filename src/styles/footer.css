@@ -1,0 +1,22 @@
+.o-footer {
+  text-align: center;
+  background: #000;
+  position: absolute;
+  bottom: 0;
+  height: 200px;
+  left: 0;
+  right: 0;
+}
+
+.o-footer .o-footer__copy {
+  margin-bottom: 0;
+}
+
+.o-footer img,
+.o-footer a {
+  margin: 0.3em;
+}
+
+.o-footer .twitter {
+  width: 5%;
+}

@@ -1,0 +1,103 @@
+/* Login */
+
+.p-admin {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100vh - 200px);
+}
+
+.o-login {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+  margin: 20px;
+}
+
+.o-login input {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #ccc;
+  color: #ccc;
+  max-width: 100%;
+}
+
+.o-login input:focus {
+  outline: none;
+  border-bottom-color: white;
+}
+
+.o-login__error {
+  color: #ff5a5f;
+  min-height: 1.5em;
+  text-align: center;
+  padding: 0 20px;
+}
+
+@media screen and (min-width: 710px) {
+  .o-login {
+    width: 30%;
+  }
+}
+
+/* Admin */
+
+.p-surveillance {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 200px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* Matilda */
+
+.p-matilda__beaver {
+  border-radius: 10px;
+  margin: 0.3em;
+  animation: p-matilda-spin 1.8s linear infinite;
+}
+
+@keyframes p-matilda-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Escape room */
+
+.p-escape {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: black;
+}
+
+.p-escape__overlay,
+.p-escape__log {
+  position: absolute;
+  margin: 0;
+  color: green;
+  background-color: #00000055;
+}
+
+.p-escape__overlay {
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4em;
+}
+
+.p-escape__log {
+  right: 0;
+  bottom: 0;
+  font-size: 5em;
+}
