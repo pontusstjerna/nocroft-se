@@ -90,8 +90,15 @@ export async function fetchCameras(
   }
 }
 
-/** The MJPEG stream of a camera. `fps` limits the rate, which is how previews stay cheap. */
+/**
+ * The MJPEG stream of a camera, to read with `fetch`. `fps` limits the rate,
+ * which is how previews stay cheap.
+ *
+ * `plain=1` asks for the stream labelled as `application/octet-stream`.
+ * Safari, and so every browser on an iPhone, fails a `fetch` of the usual
+ * `multipart/x-mixed-replace` label before any frame can be read.
+ */
 export function streamUrl(name: string, fps?: number): string {
-  const query = fps ? `?fps=${fps}` : ''
+  const query = fps ? `?plain=1&fps=${fps}` : '?plain=1'
   return `/api/cameras/${encodeURIComponent(name)}/stream${query}`
 }
