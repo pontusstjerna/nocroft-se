@@ -39,13 +39,13 @@ needed after a rebuild.
 
 ## Layout
 
-|                                 |                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------- |
-| `src/api.ts`                    | Calls to the backend.                                                                  |
-| `src/auth.tsx`                  | Login state and the guard for private routes.                                          |
-| `src/cameras/`                  | The camera grid, the fullscreen viewer and the stream reader.                          |
-| `src/cathunter/`                | The robot page. Offline until the robot gets a new control connection, see `robot.ts`. |
-| `src/pages/`, `src/components/` | Everything else.                                                                       |
+|                                 |                                                                      |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `src/api.ts`                    | Calls to the backend.                                                |
+| `src/auth.tsx`                  | Login state and the guard for private routes.                        |
+| `src/cameras/`                  | The camera grid, the fullscreen viewer and the stream reader.        |
+| `src/microcat/`                 | The robot page: video, joystick, battery. See [Microcat](#microcat). |
+| `src/pages/`, `src/components/` | Everything else.                                                     |
 
 ## Cameras
 
@@ -54,6 +54,21 @@ needed after a rebuild.
 - Streams stop when the tab is hidden, a tile is scrolled out of view, or the page is left. The backend then tells the camera to stop.
 - A camera this browser has seen before is shown as offline when it is not connected. **Forget** removes it from the list.
 - A picture that has stopped updating is dimmed and labelled, so it cannot be mistaken for live.
+
+## Microcat
+
+The page for driving the robot from [RobotPi](../RobotPi). It shows the
+robot's camera and holds one WebSocket to the backend, which passes
+everything on to the robot.
+
+- Drag the joystick with a finger or the mouse. It springs back when let go.
+- The arrow keys move the joystick all the way out: up is full speed ahead, left and right spin on the spot, and two keys together are the diagonal.
+- The joystick position is sent about 15 times a second while it is off-centre. The robot stops by itself when the commands stop coming, so a closed tab or a lost connection cannot leave it driving. Switching to another window lets go of the joystick too.
+- Battery level, voltage and charging are always shown. Everything else the robot reports is under **More data**.
+- One browser drives at a time. If another takes over, this one says so and offers to take the robot back.
+
+`stick.ts` holds the joystick arithmetic and `status.ts` reads the robot's
+reports. Both are plain functions with tests.
 
 Login uses an HttpOnly cookie set by the backend. Nothing secret is kept in
 JavaScript or in browser storage.

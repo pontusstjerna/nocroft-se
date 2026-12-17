@@ -9,7 +9,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': { target: apiTarget, changeOrigin: true },
+      // `ws` also passes on the robot's control connection, a WebSocket.
+      '/api': { target: apiTarget, changeOrigin: true, ws: true },
     },
   },
 })

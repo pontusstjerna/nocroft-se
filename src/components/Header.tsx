@@ -29,7 +29,7 @@ export default function Header() {
       {loggedIn && item('/matilda', 'Matildas test')}
       {loggedIn && item('/admin', 'Admin')}
       {loggedIn && item('/cameras', 'Cameras')}
-      {loggedIn && item('/cathunter', 'KattJäger')}
+      {loggedIn && item('/microcat', 'Microcat')}
       {state.status === 'out' && item('/login', 'Login')}
       {loggedIn && (
         <a
