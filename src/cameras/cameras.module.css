@@ -306,7 +306,12 @@ a.tile:active {
 .stage {
   position: absolute;
   inset: 0;
-  touch-action: none; /* swipes change camera instead of scrolling */
+  overflow: hidden;
+  touch-action: none; /* a pinch zooms the picture, not the page */
+}
+
+.stage[data-zoomed='true'] {
+  cursor: grab;
 }
 
 .viewerImage {
@@ -314,6 +319,7 @@ a.tile:active {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform-origin: 0 0; /* what the zoom's numbers are counted from */
   transition: opacity 0.2s ease;
 }
 

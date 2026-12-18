@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PointerEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { usePageVisible } from '../usePageVisible'
 import styles from './cameras.module.css'
 import StatusPill from './StatusPill'
 import { useCameras } from './useCameras'
 import { useMjpegStream } from './useMjpegStream'
-
-const SWIPE_MIN_PX = 60
-const TAP_MAX_PX = 10
+import { usePinchZoom } from './usePinchZoom'
 
 export default function CameraViewer() {
   const { name = '' } = useParams()
@@ -38,8 +36,11 @@ function Viewer({ name }: { name: string }) {
   const live = stream.status === 'live'
 
   const container = useRef<HTMLDivElement>(null)
-  const pointerStart = useRef<{ x: number; y: number } | null>(null)
   const [controlsShown, setControlsShown] = useState(true)
+  const stage = useRef<HTMLDivElement>(null)
+  const { view, handlers } = usePinchZoom(stage, stream.size, () =>
+    setControlsShown(shown => !shown)
+  )
   const [fullscreen, setFullscreen] = useState(false)
 
   const close = useCallback(() => {
@@ -118,35 +119,27 @@ function Viewer({ name }: { name: string }) {
     setTimeout(() => URL.revokeObjectURL(url), 10_000)
   }
 
-  const onPointerDown = (event: PointerEvent) => {
-    pointerStart.current = { x: event.clientX, y: event.clientY }
-  }
-
-  const onPointerUp = (event: PointerEvent) => {
-    const start = pointerStart.current
-    pointerStart.current = null
-    if (!start) return
-    const dx = event.clientX - start.x
-    const dy = event.clientY - start.y
-    if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > 2 * Math.abs(dy))
-      step(dx < 0 ? 1 : -1)
-    else if (Math.abs(dx) < TAP_MAX_PX && Math.abs(dy) < TAP_MAX_PX)
-      setControlsShown(shown => !shown)
-  }
-
   const bar = (side: string | undefined) =>
     `${styles.bar} ${side} ${controlsShown ? '' : styles.barHidden}`
 
   return (
     <div ref={container} className={styles.viewer}>
       <div
+        ref={stage}
         className={styles.stage}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
+        data-zoomed={view.scale > 1}
+        {...handlers}
       >
         <img
           ref={image}
           className={styles.viewerImage}
+          style={
+            view.scale > 1
+              ? {
+                  transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+                }
+              : undefined
+          }
           data-stale={!live}
           hidden={!stream.hasFrame}
           alt={`Camera ${name}`}

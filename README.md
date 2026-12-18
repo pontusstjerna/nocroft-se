@@ -50,7 +50,7 @@ needed after a rebuild.
 ## Cameras
 
 - The grid shows a preview of each camera at one frame per second. Tapping a camera opens it at full rate, filling the screen. The **Full rate** switch makes the grid itself full rate, which suits a desktop.
-- In the viewer: swipe or use the arrow keys to change camera, tap to hide the controls, and use the camera button to save the current frame.
+- In the viewer: pinch to zoom and drag to look around (or use the mouse wheel), use the buttons or the arrow keys to change camera, tap to hide the controls, and use the camera button to save the current frame.
 - Streams stop when the tab is hidden, a tile is scrolled out of view, or the page is left. The backend then tells the camera to stop.
 - A camera this browser has seen before is shown as offline when it is not connected. **Forget** removes it from the list.
 - A picture that has stopped updating is dimmed and labelled, so it cannot be mistaken for live.
